@@ -17,7 +17,7 @@
 
 #include <stdio.h>
 
-int main(void) {
+int main(void) { 
     long long total;
     printf("请输入数字：\n");
     if(scanf("%lld",&total) !=1 || total < 0)
