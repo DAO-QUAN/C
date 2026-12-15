@@ -28,18 +28,36 @@ int main(void)
         printf("输入无效\n");
         return 1;
     }
-    for (int d = 2; d * d <= n; d++)
+    int count = 0;
+    int printed = 0;
+    for (int x = 2; x <= n; x++)
     {
-        if (n % d == 0)
+        int is_prime = 1;
+        for (int d = 2; d * d <= x; d++)
         {
-            printf("%d 不是素数\n", n);
+            if (x % d == 0)
+            {
+                is_prime = 0;
+                break;
+            }
         }
-        else
+        if (is_prime)
         {
-            printf("%d 是素数\n", n);
+            printf("%6d", x);
+            count++;
+            printed++;
+            if (printed % 10 == 0)
+            {
+                printf("\n");
+            }
         }
     }
-    /* TODO */
 
+    if (printed % 10 != 0)
+    {
+        printf("\n");
+    }
+    /* TODO */
+    printf("2 ~ %d 之间共有 %d 个素数\n", n, count);
     return 0;
 }
